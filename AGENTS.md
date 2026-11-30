@@ -35,7 +35,7 @@ Các hướng dẫn này bổ sung cho `../AGENTS.md`. Khi làm việc trong sou
 - Dùng `PageContainer` cho tiêu đề trang theo quy ước của source.
 - Chỉ lấy icon qua `Icons` từ `components/icons`; không import trực tiếp từ `@tabler/icons-react` trong feature/component.
 - Dùng `cn()` để ghép class. Không sửa trực tiếp primitive trong `components/ui/` nếu có thể mở rộng qua component bọc.
-- Giữ định dạng hiện tại: dấu nháy đơn trong TypeScript/JSX, thụt lề 2 khoảng trắng, không dấu phẩy cuối theo cấu hình formatter của dự án.
+- Khi tạo hoặc sửa mã nguồn, dùng định dạng của Prettier cho các file đã thay đổi: dấu nháy đơn trong TypeScript/JSX, thụt lề 2 khoảng trắng, không dấu phẩy cuối.
 - Không thêm thư viện hoặc mẫu kiến trúc mới nếu thư viện/pattern hiện có đã đáp ứng; nếu cần thay đổi lớn, nêu lý do và cập nhật tài liệu phù hợp.
 
 ## Kết nối backend và bảo mật

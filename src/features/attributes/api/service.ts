@@ -1,4 +1,5 @@
 import { apiClient } from '@/lib/api-client';
+import type { AttributeStatusFilter } from '@/lib/enumData';
 import type {
   Attribute,
   AttributeOption,
@@ -7,9 +8,10 @@ import type {
   AttributesResponse
 } from './types';
 
-export function getAttributes(page: number, search: string) {
+export function getAttributes(page: number, search: string, status: AttributeStatusFilter) {
   const params = new URLSearchParams({ page: String(page), limit: '10' });
   if (search) params.set('search', search);
+  if (status !== 'all') params.set('isActive', String(status === 'active'));
   return apiClient<AttributesResponse>(`/attributes?${params}`);
 }
 

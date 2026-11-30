@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ATTRIBUTE_STATUS_OPTIONS, type AttributeStatusFilter } from '@/lib/enumData';
 import { attributesQueryOptions } from '../api/queries';
 import type { Attribute, AttributeOption } from '../api/types';
 import { AttributeForm, OptionForm, dataTypeOptions, errorMessage } from './attribute-forms';
@@ -15,11 +16,12 @@ export function AttributeManagementPage() {
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
+  const [status, setStatus] = useState<AttributeStatusFilter>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editingAttribute, setEditingAttribute] = useState<Attribute | null | undefined>();
   const [editingOption, setEditingOption] = useState<AttributeOption | null | undefined>();
   const { data, isPending, isError, error, isFetching, refetch } = useQuery(
-    attributesQueryOptions(page, search)
+    attributesQueryOptions(page, search, status)
   );
   const selected = data?.items.find((item) => item.id === selectedId) ?? data?.items[0];
 
@@ -39,7 +41,27 @@ export function AttributeManagementPage() {
             Định nghĩa thông số và lựa chọn dùng chung cho sản phẩm.
           </p>
         </div>
-        <Button onClick={() => setEditingAttribute(null)}>Thêm thuộc tính</Button>
+        <div className='flex flex-wrap items-end gap-3'>
+          <label className='grid gap-1 text-sm font-medium'>
+            Trạng thái
+            <select
+              className='h-9 min-w-40 rounded-md border bg-background px-3'
+              value={status}
+              onChange={(event) => {
+                setStatus(event.target.value as AttributeStatusFilter);
+                setPage(1);
+                setSelectedId(null);
+              }}
+            >
+              {ATTRIBUTE_STATUS_OPTIONS.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <Button onClick={() => setEditingAttribute(null)}>Thêm thuộc tính</Button>
+        </div>
       </div>
       <Tabs defaultValue='definitions' className='mt-6'>
         <TabsList>
