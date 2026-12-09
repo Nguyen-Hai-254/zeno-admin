@@ -14,7 +14,9 @@ import { errorMessage } from '../../errors';
 import { AttributeForm, OptionForm, dataTypeOptions } from './attribute-forms';
 
 export function AttributeManagementPage() {
-  const [page, setPage] = useState(1);
+  const [tab, setTab] = useState<'definitions' | 'options'>('definitions');
+  const [pages, setPages] = useState({ definitions: 1, options: 1 });
+  const page = pages[tab];
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<AttributeStatusFilter>('all');
@@ -22,14 +24,19 @@ export function AttributeManagementPage() {
   const [editingAttribute, setEditingAttribute] = useState<Attribute | null | undefined>();
   const [editingOption, setEditingOption] = useState<AttributeOption | null | undefined>();
   const { data, isPending, isError, error, isFetching, refetch } = useQuery(
-    attributesQueryOptions(page, search, status)
+    attributesQueryOptions(page, search, status, tab === 'options')
   );
   const selected = data?.items.find((item) => item.id === selectedId) ?? data?.items[0];
+
+  function setPage(nextPage: number) {
+    setPages((current) => ({ ...current, [tab]: nextPage }));
+    setSelectedId(null);
+  }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSearch(searchInput.trim());
-    setPage(1);
+    setPages({ definitions: 1, options: 1 });
     setSelectedId(null);
   }
 
@@ -50,7 +57,7 @@ export function AttributeManagementPage() {
               value={status}
               onChange={(event) => {
                 setStatus(event.target.value as AttributeStatusFilter);
-                setPage(1);
+                setPages({ definitions: 1, options: 1 });
                 setSelectedId(null);
               }}
             >
@@ -64,7 +71,13 @@ export function AttributeManagementPage() {
           <Button onClick={() => setEditingAttribute(null)}>Thêm thuộc tính</Button>
         </div>
       </div>
-      <Tabs defaultValue='definitions' className='mt-6'>
+      <Tabs
+        value={tab}
+        onValueChange={(value) => {
+          if (value === 'definitions' || value === 'options') setTab(value);
+        }}
+        className='mt-6'
+      >
         <TabsList>
           <TabsTrigger value='definitions'>Định nghĩa thuộc tính</TabsTrigger>
           <TabsTrigger value='options'>Lựa chọn thuộc tính</TabsTrigger>
@@ -154,10 +167,7 @@ export function AttributeManagementPage() {
                         variant='outline'
                         size='sm'
                         disabled={page <= 1 || isFetching}
-                        onClick={() => {
-                          setPage(page - 1);
-                          setSelectedId(null);
-                        }}
+                        onClick={() => setPage(page - 1)}
                       >
                         Trước
                       </Button>
@@ -165,10 +175,7 @@ export function AttributeManagementPage() {
                         variant='outline'
                         size='sm'
                         disabled={page >= data.pagination.totalPages || isFetching}
-                        onClick={() => {
-                          setPage(page + 1);
-                          setSelectedId(null);
-                        }}
+                        onClick={() => setPage(page + 1)}
                       >
                         Sau
                       </Button>
@@ -185,13 +192,10 @@ export function AttributeManagementPage() {
               <div>
                 <CardTitle>Lựa chọn thuộc tính</CardTitle>
                 <CardDescription>
-                  Chọn thuộc tính trong trang hiện tại để quản lý giá trị.
+                  Quản lý giá trị cho thuộc tính kiểu một lựa chọn hoặc nhiều lựa chọn.
                 </CardDescription>
               </div>
-              <Button
-                onClick={() => setEditingOption(null)}
-                disabled={!selected || !['SELECT', 'MULTI_SELECT'].includes(selected.dataType)}
-              >
+              <Button onClick={() => setEditingOption(null)} disabled={!selected || isError}>
                 Thêm lựa chọn
               </Button>
             </CardHeader>
@@ -215,7 +219,7 @@ export function AttributeManagementPage() {
                   {errorMessage(error)}
                 </p>
               ) : !selected ? (
-                <p className='text-muted-foreground'>Chưa có thuộc tính trong trang này.</p>
+                <p className='text-muted-foreground'>Không tìm thấy thuộc tính kiểu lựa chọn.</p>
               ) : (
                 <>
                   <label className='grid max-w-sm gap-2 text-sm font-medium'>
@@ -232,11 +236,7 @@ export function AttributeManagementPage() {
                       ))}
                     </select>
                   </label>
-                  {!['SELECT', 'MULTI_SELECT'].includes(selected.dataType) ? (
-                    <p className='text-muted-foreground'>
-                      Thuộc tính này không dùng danh sách lựa chọn.
-                    </p>
-                  ) : !selected.options.length ? (
+                  {!selected.options.length ? (
                     <p className='text-muted-foreground'>Chưa có lựa chọn nào.</p>
                   ) : (
                     <div className='overflow-x-auto'>
@@ -282,10 +282,7 @@ export function AttributeManagementPage() {
                       variant='outline'
                       size='sm'
                       disabled={page <= 1 || isFetching}
-                      onClick={() => {
-                        setPage(page - 1);
-                        setSelectedId(null);
-                      }}
+                      onClick={() => setPage(page - 1)}
                     >
                       Trước
                     </Button>
@@ -293,10 +290,7 @@ export function AttributeManagementPage() {
                       variant='outline'
                       size='sm'
                       disabled={page >= data.pagination.totalPages || isFetching}
-                      onClick={() => {
-                        setPage(page + 1);
-                        setSelectedId(null);
-                      }}
+                      onClick={() => setPage(page + 1)}
                     >
                       Sau
                     </Button>

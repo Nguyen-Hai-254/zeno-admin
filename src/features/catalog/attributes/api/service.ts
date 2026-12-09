@@ -9,8 +9,14 @@ import type {
   AttributesResponse
 } from './types';
 
-export function getAttributes(page: number, search: string, status: AttributeStatusFilter) {
+export function getAttributes(
+  page: number,
+  search: string,
+  status: AttributeStatusFilter,
+  optionTypesOnly: boolean
+) {
   const params = new URLSearchParams({ page: String(page), limit: '10' });
+  if (optionTypesOnly) params.set('optionTypesOnly', 'true');
   if (search) params.set('search', search);
   if (status !== 'all') params.set('isActive', String(status === 'active'));
   return apiClient<AttributesResponse>(`/attributes?${params}`);

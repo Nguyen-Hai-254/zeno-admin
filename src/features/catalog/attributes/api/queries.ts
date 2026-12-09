@@ -4,18 +4,19 @@ import type { AttributeStatusFilter } from '@/lib/enumData';
 
 export const attributeKeys = {
   all: ['attributes'] as const,
-  list: (page: number, search: string, status: AttributeStatusFilter) =>
-    [...attributeKeys.all, 'list', page, search, status] as const
+  list: (page: number, search: string, status: AttributeStatusFilter, optionTypesOnly: boolean) =>
+    [...attributeKeys.all, 'list', page, search, status, optionTypesOnly] as const
 };
 
 export const attributesQueryOptions = (
   page: number,
   search: string,
-  status: AttributeStatusFilter
+  status: AttributeStatusFilter,
+  optionTypesOnly: boolean
 ) =>
   queryOptions({
-    queryKey: attributeKeys.list(page, search, status),
-    queryFn: () => getAttributes(page, search, status)
+    queryKey: attributeKeys.list(page, search, status, optionTypesOnly),
+    queryFn: () => getAttributes(page, search, status, optionTypesOnly)
   });
 
 export const attributePickerQuery = queryOptions({
