@@ -55,7 +55,7 @@ export default function AppSidebar() {
                       render={
                         <SidebarMenuButton
                           tooltip={item.title}
-                          isActive={pathname === item.url}
+                          isActive={pathname.startsWith(`${item.url}/`)}
                           className='group/collapsible'
                         />
                       }
@@ -70,7 +70,9 @@ export default function AppSidebar() {
                           <SidebarMenuSubItem key={subItem.title}>
                             <SidebarMenuSubButton
                               render={<Link href={subItem.url} aria-label={subItem.title} />}
-                              isActive={pathname === subItem.url}
+                              isActive={
+                                pathname === subItem.url || pathname.startsWith(`${subItem.url}/`)
+                              }
                             >
                               <span>{subItem.title}</span>
                             </SidebarMenuSubButton>

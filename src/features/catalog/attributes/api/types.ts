@@ -27,3 +27,5 @@ export type AttributePayload = Pick<Attribute, 'code' | 'name' | 'dataType' | 'i
 };
 
 export type AttributeOptionPayload = Pick<AttributeOption, 'value' | 'label' | 'sortOrder'>;
+
+export type AttributePickerItem = Pick<Attribute, 'id' | 'code' | 'name' | 'dataType'>;

@@ -13,6 +13,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog';
 import { useAppForm } from '@/lib/form';
+import { errorMessage } from '../../errors';
 import {
   createAttributeMutation,
   createOptionMutation,
@@ -30,10 +31,6 @@ export const dataTypeOptions: { value: AttributeDataType; label: string }[] = [
   { value: 'SELECT', label: 'Một lựa chọn' },
   { value: 'MULTI_SELECT', label: 'Nhiều lựa chọn' }
 ];
-
-export function errorMessage(error: unknown) {
-  return error instanceof Error ? error.message : 'Không thể hoàn tất thao tác.';
-}
 
 const attributeSchema = z.object({
   name: z.string().trim().min(1, 'Nhập tên thuộc tính.').max(80),

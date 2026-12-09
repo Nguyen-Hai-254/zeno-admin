@@ -10,7 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ATTRIBUTE_STATUS_OPTIONS, type AttributeStatusFilter } from '@/lib/enumData';
 import { attributesQueryOptions } from '../api/queries';
 import type { Attribute, AttributeOption } from '../api/types';
-import { AttributeForm, OptionForm, dataTypeOptions, errorMessage } from './attribute-forms';
+import { errorMessage } from '../../errors';
+import { AttributeForm, OptionForm, dataTypeOptions } from './attribute-forms';
 
 export function AttributeManagementPage() {
   const [page, setPage] = useState(1);

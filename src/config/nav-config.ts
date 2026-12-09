@@ -46,12 +46,23 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
-        title: 'Thuộc tính',
-        url: '/dashboard/attributes',
+        title: 'Danh mục',
+        url: '/dashboard/catalog',
         icon: 'forms',
-        shortcut: ['a', 't'],
-        isActive: false,
-        items: []
+        isActive: true,
+        items: [
+          {
+            title: 'Thuộc tính',
+            url: '/dashboard/catalog/attributes',
+            icon: 'forms',
+            shortcut: ['a', 't']
+          },
+          {
+            title: 'Nhóm thuộc tính',
+            url: '/dashboard/catalog/attribute-groups',
+            icon: 'forms'
+          }
+        ]
       },
       {
         title: 'Product',

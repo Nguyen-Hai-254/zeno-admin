@@ -5,6 +5,7 @@ import type {
   AttributeOption,
   AttributeOptionPayload,
   AttributePayload,
+  AttributePickerItem,
   AttributesResponse
 } from './types';
 
@@ -42,4 +43,8 @@ export function updateAttributeOption(
     `/attributes/${encodeURIComponent(attributeId)}/options/${encodeURIComponent(optionId)}`,
     { method: 'PUT', body: JSON.stringify(data) }
   );
+}
+
+export function getAttributePickerItems() {
+  return apiClient<AttributePickerItem[]>('/attributes/load-data');
 }

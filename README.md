@@ -69,6 +69,12 @@ _Looking for a TanStack Start version? Here's the [repo](https://git.new/tanstac
 - Feature-based folder structure
 - A starting point for SaaS dashboards, internal tools, and client admin panels
 
+### Danh mục
+
+Trong admin, mở **Danh mục → Thuộc tính** để quản lý định nghĩa và giá trị lựa chọn. Mở **Danh mục → Nhóm thuộc tính** để quản lý nhóm theo danh mục sản phẩm và cấu hình các thuộc tính theo cấp sản phẩm hoặc biến thể.
+
+Hai màn hình nằm trong `src/features/catalog` và dùng API của `zeno-api`. Danh mục sản phẩm được lấy từ API khi lọc và tạo nhóm. Mỗi nhóm thuộc một danh mục sản phẩm được chọn lúc tạo.
+
 ## Use Cases
 
 A few things you can build with it:
